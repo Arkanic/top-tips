@@ -69,3 +69,83 @@ body {
     line-height: 1.4em;
     overflow-wrap: break-word;
 }
+
+.about-button {
+    position: fixed;
+    right: 8px;
+    bottom: 8px;
+    z-index: 10;
+    width: 44px;
+    height: 44px;
+    color: #202122;
+    font-size: 20px;
+    line-height: 44px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.permalink-button {
+    position: fixed;
+    right: 44px;
+    bottom: 8px;
+    z-index: 10;
+    width: 44px;
+    height: 44px;
+    color: #202122;
+    font-size: 16px;
+    line-height: 44px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.permalink-button:hover,
+.permalink-button:focus-visible,
+.about-button:hover,
+.about-button:focus-visible {
+    color: #54595d;
+}
+
+
+.about-page {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    box-sizing: border-box;
+    overflow: auto;
+    background: #f8f9fa;
+    color: #202122;
+}
+
+.about-page:target {
+    display: grid;
+    place-items: center;
+}
+
+.about-content {
+    width: min(640px, calc(100vw - 40px));
+    font-size: 1.25rem;
+    line-height: 1.5;
+}
+
+.about-content h2 {
+    margin-top: 0;
+}
+
+.about-close {
+    position: fixed;
+    right: 8px;
+    bottom: 8px;
+    width: 44px;
+    height: 44px;
+    color: #202122;
+    font-size: 20px;
+    line-height: 44px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.about-close:hover,
+.about-close:focus-visible {
+    color: #54595d;
+}

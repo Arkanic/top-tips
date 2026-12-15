@@ -17,6 +17,10 @@ function randomFact() {
     return fetchFact(factId);
 }
 
+function commaNum(num) {
+    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
 function formatWikiText(text) {
@@ -37,7 +41,8 @@ const factTemplate = fs.readFileSync("template/fact.html").toString();
 function fillTemplate(fact) {
     const html = factTemplate
         .replaceAll("{{titletext}}", (["Fact", "Tip", "Hint"])[Math.floor(Math.random() * 3)])
-        .replaceAll("{{factid}}", fact.id)
+        .replaceAll("{{factid}}", commaNum(fact.id))
+        .replaceAll("{{factidraw}}", fact.id)
         .replaceAll("{{facttext}}", formatWikiText(fact.body))
         .replaceAll("{{factimage}}", `http://commons.wikimedia.org/wiki/Special:FilePath/File:${fact.title}?width=500`);
 

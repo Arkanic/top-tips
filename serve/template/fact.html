@@ -5,11 +5,35 @@
         <link type="text/css" rel="stylesheet" href="/fact.css"/>
     </head>
     <body>
-        <a class="reload" href="" aria-label="Reload page"></a>
+        <a class="reload" href=""></a>
         <div class="figure">
             <h1 class="title">{{titletext}} #{{factid}}</h1>
             <a href="{{factimage}}"><img src="{{factimage}}"/></a>
             <p class="figcaption">{{facttext}}</p>
         </div>
+        <a class="permalink-button" id="permalink" href="/fact/{{factidraw}}">&#128279;&#65038;</a>
+        <a class="about-button" href="#about">?</a>
+        <aside class="about-page" id="about">
+            <a class="about-close" href="#">&#215;</a>
+            <div class="about-content">
+                <h1 id="about-title">Top Tips</h2>
+                <p>As it turns out, the captioned thumbnail boxes on Wikipedia look suspiciously like loading screen tooltips. I have downloaded all of English Wikipedia and parsed out every single fun fact, top tip, and helpful hint, leaving me with 3,681,606 facts for your perusal.</p>
+                <p>Click anywhere on the fact page to get a new fact, and click the link to get a permalink to your hint for later consideration.</p>
+                <p>If there is interest I can probably host the Big FactFile (tm pending), but you'll need to ask - raise an issue on Github or something. This took a few hours to make, and a night downloading wikipedia. The parser is streamed so you don't need to download anything to disk to run it.</p>
+                <p><a href="https://github.com/Arkanic/top-tips">Github</a> &#183; <a href="https://eye.rip/">Main Site</a></p>
+            </div>
+        </aside>
+        <script>
+            document.getElementById("permalink").addEventListener("click", function (event) {
+                event.preventDefault();
+                const button = this;
+                navigator.clipboard.writeText(new URL(button.getAttribute("href"), window.location.href).href).then(function () {
+                    button.innerHTML = "&#10004;&#65038;";
+                    window.setTimeout(function () {
+                        button.innerHTML = "&#128279;&#65038;";
+                    }, 1200);
+                });
+            });
+        </script>
     </body>
 </html>
