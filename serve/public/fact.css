@@ -1,0 +1,60 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-content: center;
+    font-family: sans-serif;
+}
+
+.reload {
+    position: fixed;
+    inset: 0;
+}
+
+.figure {
+    position: relative;
+    width: fit-content;
+    min-width: 250px;
+    padding: 3px;
+    border: 1px solid #c8ccd1;
+    background: #f8f9fa;
+    color: #202122;
+}
+
+.figure img {
+    display: block;
+    min-width: 250px;
+    min-height: min(333px, 100vh - 80px);
+    max-width: min(600px, 100vw - 10px);
+    max-height: min(500px, 100vh - 80px);
+    margin: 0 auto;
+    object-fit: contain;
+    border: 1px solid #c8ccd1;
+    background: #fff;
+}
+
+.figcaption {
+    width: 0;
+    min-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 3px;
+    font-size: 88.4%;
+    line-height: 1.4em;
+    overflow-wrap: break-word;
+}
+
+.figcaption::before {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='11' viewBox='0 0 11 15' fill='%23fff' stroke='%23000'%3E%3Cpath d='M1.509 1.865h10.99v7.919H1.509zM-1.499 6.868h5.943v4.904h-5.943z'/%3E%3C/svg%3E");
+    float: right;
+    width: 15px;
+    height: 11px;
+    margin-left: 3px;
+    line-height: 0;
+}
+
+@media (max-width: 639px) {
+    .figcaption::before {
+        display: none;
+    }
+}

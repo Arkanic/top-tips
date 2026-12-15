@@ -2,9 +2,13 @@
 <html>
     <head>
         <title>{{titletext}} #{{factid}}</title>
+        <link type="text/css" rel="stylesheet" href="./fact.css"/>
     </head>
     <body>
-        <p>{{facttext}}</p>
-        <img src="{{factimage}}"/>
+        <a class="reload" href="" aria-label="Reload page"></a>
+        <div class="figure">
+            <a href="{{factimage}}"><img src="{{factimage}}"/></a>
+            <p class="figcaption">{{facttext}}</p>
+        </div>
     </body>
 </html>
