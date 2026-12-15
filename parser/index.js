@@ -3,7 +3,7 @@ import {Readable} from "node:stream";
 import {SaxesParser} from "saxes";
 import Database from "better-sqlite3";
 
-const SaveInterval = 20000;
+const SaveInterval = 100000;
 
 if(process.argv.length < 3) {
     console.error("please specify a .xml.bz2 url to begin parse");
