@@ -54,6 +54,8 @@ const app = express();
 app.get("/", (req, res) => {
     const fact = randomFact();
 
+    console.log(`Fact #${commaNum(fact.id)} delivered`);
+
     res.send(fillTemplate(fact));
 });
 
@@ -61,11 +63,18 @@ app.get("/fact/:fact", (req, res) => {
     const {fact} = req.params;
     const f = fetchFact(fact);
     if(f == undefined) {
+        console.log(`Permalinked fact #${commaNum(fact)} delivered.`);
         res.status(404).send();
     } else {
+        console.log(`Invalid fact "${fact}" not delivered.`);
         res.send(fillTemplate(f));
     }
 });
 
 app.use(express.static("public"));
+
+app.all("/{*splat}", (req, res) => {
+    res.status(404).redirect("/");
+});
+
 app.listen("8080");
