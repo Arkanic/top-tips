@@ -77,4 +77,4 @@ app.all("/{*splat}", (req, res) => {
     res.status(404).redirect("/");
 });
 
-app.listen("8080");
+app.listen(process.env.PORT || "8080");
