@@ -21,25 +21,45 @@ const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&': '&
 
 function formatWikiText(text) {
     let formatted = String(text);
-    formatted = formatted.replace(/\{\{([^{}]*)\}\}/g, (_, content) =>
-        content.split("|").pop().trim());
+    while (formatted.includes("{{")) {
+        const replaced = formatted.replace(/\{\{([^{}]*)\}\}/g, (_, content) => {
+            const parts = content.split("|").map((part) => part.trim()).slice(1);
+            const values = parts.filter((part) => !part.includes("="));
+            return values.sort((a, b) => b.length - a.length)[0] || "";
+        });
+        if (replaced === formatted) break;
+        formatted = replaced;
+    }
     return escapeHTML(formatted);
 }
 
-const app = express();
-
 const factTemplate = fs.readFileSync("template/fact.html").toString();
-
-app.get("/", (req, res) => {
-    const fact = randomFact();
-
+function fillTemplate(fact) {
     const html = factTemplate
         .replaceAll("{{titletext}}", (["Fact", "Tip", "Hint"])[Math.floor(Math.random() * 3)])
         .replaceAll("{{factid}}", fact.id)
         .replaceAll("{{facttext}}", formatWikiText(fact.body))
         .replaceAll("{{factimage}}", `http://commons.wikimedia.org/wiki/Special:FilePath/File:${fact.title}?width=500`);
 
-    res.send(html);
+    return html;
+}
+
+const app = express();
+
+app.get("/", (req, res) => {
+    const fact = randomFact();
+
+    res.send(fillTemplate(fact));
+});
+
+app.get("/fact/:fact", (req, res) => {
+    const {fact} = req.params;
+    const f = fetchFact(fact);
+    if(f == undefined) {
+        res.status(404).send();
+    } else {
+        res.send(fillTemplate(f));
+    }
 });
 
 app.use(express.static("public"));
