@@ -1,3 +1,9 @@
+@font-face {
+    font-family: "Comic Relief";
+    src: url("/comicrelief.ttf") format("truetype");
+    font-display: swap;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
@@ -24,10 +30,10 @@ body {
 .title {
     position: absolute;
     z-index: 2;
-    top: -0.9em;
-    left: -2.5em;
+    top: -0.95em;
+    left: -2.8em;
     margin: 0;
-    font-family: "Comic Sans MS", "Comic Sans", cursive;
+    font-family: "Comic Relief", cursive;
     font-size: 5rem;
     line-height: 1.5;
     white-space: nowrap;
@@ -52,7 +58,7 @@ body {
     min-width: 300px;
     min-height: min(250px, 100vh - 80px);
     max-width: min(600px, 100vw - 10px);
-    max-height: min(500px, 100vh - 80px);
+    max-height: min(400px, 100vh - 80px);
     margin: 0 auto;
     object-fit: contain;
     border: 1px solid #c8ccd1;
